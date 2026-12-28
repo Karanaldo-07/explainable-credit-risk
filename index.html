@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Default risk review</title>
+    <script src="/plotly.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f5f8;
+        color: #272448;
+        font:
+          15px/1.5 "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      header {
+        color: white;
+        background: #272448;
+      }
+      main,
+      .wrap {
+        max-width: 1280px;
+        margin: auto;
+        padding: 22px 4%;
+      }
+      .line,
+      nav,
+      .controls,
+      .kpis,
+      .charts {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .line {
+        justify-content: space-between;
+      }
+      .stamp,
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+      }
+      .stamp {
+        opacity: 0.8;
+      }
+      h1 {
+        font-size: clamp(29px, 4vw, 42px);
+        letter-spacing: -1.2px;
+        margin: 13px 0 5px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 0 0 10px;
+      }
+      nav {
+        gap: 24px;
+      }
+      a,
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      a {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      nav button {
+        padding: 9px 0;
+        border: none;
+        background: none;
+        color: #ccd4df;
+        border-bottom: 3px solid transparent;
+      }
+      nav .active {
+        color: white;
+        border-bottom-color: white;
+      }
+      header .wrap {
+        padding-bottom: 0;
+      }
+      a {
+        color: white;
+        font-size: 13px;
+      }
+      label {
+        display: grid;
+        gap: 5px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        background: white;
+        border: 1px solid #c3ccd6;
+        border-radius: 6px;
+        padding: 9px 12px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 140px;
+      }
+      input[type="range"] {
+        width: 250px;
+        accent-color: #5e49bc;
+      }
+      input[type="number"] {
+        width: 150px;
+      }
+      .controls {
+        margin-bottom: 18px;
+        align-items: end;
+      }
+      .card,
+      .kpi,
+      article {
+        background: white;
+        border: 1px solid #dce2ea;
+        border-radius: 12px;
+        padding: 18px;
+        min-width: 0;
+      }
+      .kpi {
+        flex: 1 1 155px;
+        border-top: 3px solid #5e49bc;
+      }
+      .kpi b {
+        display: block;
+        font-size: 29px;
+        letter-spacing: -0.7px;
+        font-variant-numeric: tabular-nums;
+      }
+      .muted,
+      small {
+        color: #536277;
+        font-size: 13px;
+      }
+      .charts {
+        align-items: stretch;
+        margin: 16px 0;
+      }
+      .card {
+        flex: 1 1 365px;
+      }
+      .plot {
+        height: 267px;
+      }
+      article {
+        overflow: auto;
+        margin: 16px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        white-space: nowrap;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 9px 12px;
+        border-bottom: 1px solid #e5eaf0;
+      }
+      th {
+        background: #f3f6fa;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      .note {
+        border-left: 4px solid #5e49bc;
+        padding: 10px 15px;
+        margin: 16px 0;
+        background: #fff;
+      }
+      button.go {
+        background: #5e49bc;
+        color: white;
+        border: none;
+      }
+      output {
+        display: block;
+        padding-top: 12px;
+        white-space: pre-wrap;
+      }
+      .error {
+        color: #992e20;
+      }
+      summary {
+        cursor: pointer;
+      }
+      footer {
+        padding: 12px 0 32px;
+      }
+      nav button {
+        border-radius: 0;
+      }
+      button:focus-visible {
+        outline: 3px solid #e2a044;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="line">
+          <span class="eyebrow">Portfolio analytics</span
+          ><a href="/report" download="analysis.json">Download report ↓</a>
+        </div>
+        <div class="line">
+          <h1>Default risk review</h1>
+          <span class="stamp">TAIWAN / 2005</span>
+        </div>
+        <nav>
+          <button class="active" onclick="show(0)">Model audit</button
+          ><button onclick="show(1)">Explain a score</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div id="view">Loading analysis…</div>
+      <footer class="muted">
+        I-Cheng Yeh • UCI, CC BY 4.0. Calibration and error estimates apply only
+        to this historical sample.
+      </footer>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        view = $("view"),
+        ink = "#272448",
+        a = "#5e49bc",
+        b = "#b24a22",
+        fmt = (x) => x.toLocaleString("en-US", { maximumFractionDigits: 2 }),
+        pct = (x) => (100 * x).toFixed(1) + "%",
+        esc = (x) =>
+          String(x)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;");
+      const cards = (rows) =>
+        '<div class="kpis">' +
+        rows
+          .map(
+            ([name, value, hint]) =>
+              '<div class="kpi"><span class="muted">' +
+              name +
+              "</span><b>" +
+              value +
+              "</b><small>" +
+              hint +
+              "</small></div>",
+          )
+          .join("") +
+        "</div>";
+      function charts(x, y) {
+        return (
+          '<div class="charts">' +
+          [x, y]
+            .map(
+              (z, i) =>
+                '<div class="card"><h2>' +
+                z +
+                '</h2><div class="plot" id="p' +
+                i +
+                '"></div></div>',
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      function table(title, cols, rows) {
+        return (
+          "<article><h2>" +
+          title +
+          "</h2><table><thead><tr>" +
+          cols.map((c) => "<th>" + esc(c) + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          rows
+            .map(
+              (r) =>
+                "<tr>" +
+                r.map((v) => "<td>" + esc(v) + "</td>").join("") +
+                "</tr>",
+            )
+            .join("") +
+          "</tbody></table></article>"
+        );
+      }
+      function plot(i, data, more = {}) {
+        Plotly.react(
+          "p" + i,
+          data,
+          {
+            font: { family: "Segoe UI, Arial", color: ink },
+            margin: { l: 52, r: 22, t: 10, b: 50 },
+            colorway: [a, b, "#64748b", "#a58134"],
+            legend: { orientation: "h", y: -0.22 },
+            yaxis: { gridcolor: "#e5eaf0", rangemode: "tozero" },
+            ...more,
+          },
+          { displayModeBar: false, responsive: true },
+        );
+      }
+      function series(name, x, y, type = "bar") {
+        return { name, x, y, type, mode: "lines+markers", marker: { size: 5 } };
+      }
+      let d;
+      function show(i) {
+        document
+          .querySelectorAll("nav button")
+          .forEach((el, j) => el.classList.toggle("active", j === i));
+        if (d) render(i);
+      }
+
+      const fields = [
+        ["limit", "Limit (NT$)", 100000],
+        ["latest", "Latest delay code", 2],
+        ["late_months", "Months late out of six", 2],
+        ["utilization", "Latest bill / limit", 0.7],
+        ["mean_bill", "Mean bill (NT$)", 50000],
+        ["mean_payment", "Mean payment (NT$)", 3000],
+      ];
+      function render(i) {
+        if (i) {
+          view.innerHTML =
+            '<article><h2>Explore a hypothetical account</h2><p>Use invented examples only. Positive delay codes count months overdue. Nonpositive codes retain the original coding.</p><div class="controls">' +
+            fields
+              .map(
+                ([k, label, v]) =>
+                  "<label>" +
+                  label +
+                  '<input type="number" id="' +
+                  k +
+                  '" value="' +
+                  v +
+                  '"></label>',
+              )
+              .join("") +
+            '</div><button class="go" onclick="score()">Explain example</button><output id="result"></output></article>';
+          return;
+        }
+        view.innerHTML =
+          '<div class="controls"><label>Explore threshold · test sample<input type="range" id="cut" min="0" max="' +
+          (d.grid.length - 1) +
+          '" value="5" oninput="update()"></label><b id="value"></b><span class="muted">Educational analysis only. Never use for approval decisions.</span></div><div id="stats"></div>' +
+          charts(
+            "Predicted and observed default by band",
+            "Test ROC area by recorded sex",
+          ) +
+          table(
+            "Subgroup errors · fixed 30% cutoff",
+            [
+              "Recorded sex",
+              "Accounts",
+              "Base rate",
+              "Recall",
+              "False positive rate",
+              "Brier",
+            ],
+            Object.entries(d.groups).map(([k, v]) => [
+              k,
+              fmt(v.n),
+              pct(v.base_rate),
+              pct(v.recall),
+              pct(v.fpr),
+              v.brier.toFixed(3),
+            ]),
+          ) +
+          '<div class="note">A gap warrants investigation. These two historical categories cannot establish fairness. Demographic fields are excluded from model inputs.</div>' +
+          table(
+            "Repayment profile · full sample",
+            ["Delay", "Clients", "Default rate", "Median utilization"],
+            d.sql.map((x) => [
+              x.delay_band,
+              fmt(x.clients),
+              pct(x.default_rate),
+              pct(x.median_utilization),
+            ]),
+          );
+        update();
+        plot(
+          0,
+          ["estimated", "actual"].map((k) =>
+            series(
+              k,
+              d.bands.map((x) => x.band),
+              d.bands.map((x) => x[k]),
+            ),
+          ),
+          { yaxis: { tickformat: ".0%" } },
+        );
+        plot(
+          1,
+          [
+            series(
+              "ROC AUC",
+              Object.keys(d.groups),
+              Object.values(d.groups).map((g) => g.auc),
+            ),
+          ],
+          { yaxis: { range: [0, 1] } },
+        );
+      }
+      function update() {
+        const m = d.grid[+$("cut").value];
+        $("value").textContent = pct(m.cutoff);
+        $("stats").innerHTML = cards([
+          ["ROC AUC", d.test.auc.toFixed(3), d.model + " • " + d.choice],
+          ["Brier loss", d.test.brier.toFixed(3), "Lower is better"],
+          ["Precision", pct(m.precision), fmt(m.flagged) + " above cutoff"],
+          ["Recall", pct(m.recall), fmt(m.misses) + " defaults missed"],
+        ]);
+      }
+      async function score() {
+        $("result").textContent = "Calculating…";
+        try {
+          const r = await fetch("/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(
+              Object.fromEntries(fields.map(([k]) => [k, $(k).valueAsNumber])),
+            ),
+          });
+          if (!r.ok)
+            throw Error(
+              r.status === 503
+                ? "Run pipeline.py first."
+                : "Check the limit, values and delay history.",
+            );
+          const z = await r.json();
+          $("result").textContent =
+            "Estimated score " +
+            pct(z.score) +
+            "\nChange versus replacing each input with its training median (percentage points)\n" +
+            fields
+              .map(([k, l]) => l + "   " + (z.change[k] * 100).toFixed(2))
+              .join("\n") +
+            "\nThese isolated differences do not add up to the score.";
+        } catch (e) {
+          $("result").textContent = e.message;
+        }
+      }
+      fetch("/report")
+        .then((r) => {
+          if (!r.ok) throw Error();
+          return r.json();
+        })
+        .then((data) => {
+          d = data;
+          show(0);
+        })
+        .catch(
+          () =>
+            (view.innerHTML =
+              '<p class="error">Analysis unavailable. Run python pipeline.py and reload.</p>'),
+        );
+    </script>
+  </body>
+</html>
