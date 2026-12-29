@@ -41,7 +41,7 @@ uv venv --python 3.12 --seed
 .\.venv\Scripts\python -m uvicorn app:app --port 8000
 ```
 
-Install uv first or use `python -m venv .venv` with Python 3.12 instead of line one. On Linux use `python3.12 -m venv .venv` and `.venv/bin/python`. Open [the dashboard](http://127.0.0.1:8000) and [interactive API docs](http://127.0.0.1:8000/docs). Stop with Ctrl+C. The report is included for quick viewing. Run the pipeline before testing all features. Use `python source.py` in the activated environment to refresh the pinned input. Investigate any checksum change before updating it. Restart the server after rebuilding. Only load artifacts generated locally. A Dockerfile is supplied for optional container builds. The image downloads and trains at startup. Docker was unavailable for local verification.
+Install uv first or use `python -m venv .venv` with Python 3.12 instead of line one. On Linux use `python3.12 -m venv .venv` and `.venv/bin/python`. Open [the dashboard](http://127.0.0.1:8000) and [interactive API docs](http://127.0.0.1:8000/docs). Stop with Ctrl+C. The report is included for quick viewing. Run the pipeline before testing all features. Use `python source.py` in the activated environment to refresh the pinned input. Investigate any checksum change before updating it. Restart the server after rebuilding. Only load artifacts generated locally. The container downloads the pinned dataset and trains at startup. The Docker job in GitHub Actions checks permissions, training and the live service.
 
 Compare estimated and observed rates. The slider changes overall counts while the group table stays at 30%. Open Explain a score and use synthetic amounts in NT dollars. POST /predict accepts the six inputs shown in the form. Signed effects replace one feature at a time with its training median. A substitution can create an implausible combination.
 
@@ -63,3 +63,15 @@ Local pytest run — 5 passed, 1 warning in 6.30s. Edge was used to exercise the
 [Karan Sampat Bise](https://github.com/Karanaldo-07) · [MIT code license](LICENSE)
 
 **Data Science Project** · Personal portfolio work. AI tools supported development and documentation.
+
+
+## Docker startup and verification
+
+Run from the repository root with Docker and network access. The image starts as `analyst`. Application code stays root-owned. Only the cache directory and the initially empty report are writable by the service under `/app`. The public dataset is checksum-verified before training. The API becomes available once training finishes.
+
+```sh
+docker build -t credit-demo .
+docker run --rm -p 127.0.0.1:8000:8000 credit-demo
+```
+
+In a second terminal, run `python smoke.py` to wait for the report and exercise the dashboard, scoring and invalid-input handling. Use `python smoke.py 8080` if you publish on port 8080 instead. Stop the container with Ctrl+C. The disposable run discards its model and data when stopped.
