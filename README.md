@@ -47,7 +47,7 @@ Compare estimated and observed rates. The slider changes overall counts while th
 
 ## Validation and scope
 
-Local pytest run — 5 passed, 1 warning in 6.30s. Edge was used to exercise the local interface. Hosted checks run separately. Historical research only. Never use this for credit approvals. The random split measures within-cohort performance. Binary sex coding excludes other identities, proxy effects remain possible, and raw group gaps neither prove nor rule out discrimination.
+Local pytest run — 5 passed with warnings treated as errors. Edge was used to exercise the local interface. Hosted checks run separately. Historical research only. Never use this for credit approvals. The random split measures within-cohort performance. Binary sex coding excludes other identities, proxy effects remain possible, and raw group gaps neither prove nor rule out discrimination.
 
 **Next experiment** — Bootstrap subgroup gaps and compare isotonic calibration on a later cohort.
 
