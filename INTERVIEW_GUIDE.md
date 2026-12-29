@@ -1,4 +1,4 @@
-# Explainable credit risk and calibration audit · interview practice
+# Interview guide · Credit Default Modeling and Probability Calibration
 
 ## 30 seconds
 

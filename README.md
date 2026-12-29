@@ -1,4 +1,4 @@
-# Explainable credit risk and calibration audit
+# Credit Default Modeling and Probability Calibration
 
 A research dashboard checks whether estimated next-month default probabilities match observed outcomes and where errors differ between groups.
 
@@ -60,4 +60,6 @@ Local pytest run — 5 passed, 1 warning in 6.30s. Edge was used to exercise the
 
 [Learning path](LEARNING_GUIDE.md) · [Interview practice](INTERVIEW_GUIDE.md) · [Résumé notes](RESUME_GUIDE.md)
 
-[Karan Sampat Bise](https://github.com/Karanaldo-07) · AI-assisted portfolio project · [MIT code license](LICENSE)
+[Karan Sampat Bise](https://github.com/Karanaldo-07) · [MIT code license](LICENSE)
+
+**Data Science Project** · Personal portfolio work. AI tools supported development and documentation.

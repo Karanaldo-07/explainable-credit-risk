@@ -1,8 +1,8 @@
-# Explainable credit risk and calibration audit
+# Credit Default Modeling and Probability Calibration
 
 A research dashboard checks whether estimated next-month default probabilities match observed outcomes and where errors differ between groups.
 
-List under personal projects. This is AI-assisted work. Use these bullets after reproducing the results and checking that you can explain the code. No employment or production deployment is implied.
+List under personal projects. Use these bullets after reproducing the results and checking that you can explain the code. No employment or production deployment is implied.
 
 - Engineered six repayment features and profiled default rates across 30,000 historical accounts in DuckDB.
 - Compared logistic regression, random forest and boosting with five stratified folds and calibrated the selected model.

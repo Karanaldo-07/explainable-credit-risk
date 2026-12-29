@@ -1,4 +1,4 @@
-# Learn Explainable credit risk and calibration audit
+# Learning guide · Credit Default Modeling and Probability Calibration
 
 Start with Python functions, DataFrame indexing, HTTP and basic probability. Review DuckDB SQL, scikit-learn, cross-validation, Brier loss, calibration. Keep a copy of the baseline report before experimenting.
 
